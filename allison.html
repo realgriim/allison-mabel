@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Allison ❤️</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            background: #f8bbd0;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid #f48fb1;
+            max-width: 400px;
+            width: 85%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .gif-container {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        h1 { font-size: 1.8rem; margin: 10px 0; }
+        p { font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: bold; }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn { background-color: #f06292; color: white; }
+        #noBtn { background-color: #fce4ec; color: #f06292; position: relative; }
+
+        .hidden { display: none !important; }
+
+        .heart-bg {
+            position: absolute;
+            color: #f48fb1;
+            font-size: 20px;
+            z-index: 1;
+            animation: move linear infinite;
+        }
+
+        @keyframes move {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContent" class="container">
+        <div class="gif-container">
+            <img id="img1" src="" alt="Snoopy Kiss">
+        </div>
+        <h1>Hi Mi Hermosa Allison!</h1>
+        <p>Will you be my valentines mamas?</p>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onclick="handleNoClick()" onmouseover="handleNoHover()">No</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="container hidden">
+        <div class="gif-container">
+            <img id="img2" src="" alt="Happy Snoopy">
+        </div>
+        <h1>THANK YOU AMOR! ❤️</h1>
+        <p>I knew you would NEVER say no :)<br><br>I love you mi hermosa perfecta mamas :)</p>
+    </div>
+
+    <script>
+        // Image constants as requested
+        const firstimg = "https://media.tenor.com/CuSTvVWYqkcAAAAj/snoopy-kiss.gif";
+        const secondimg = "https://media.tenor.com/SGoAxtFEj8AAAAAi/dancing-snoopy.gif";
+
+        // Set the images on load
+        document.getElementById('img1').src = firstimg;
+        document.getElementById('img2').src = secondimg;
+
+        let noCount = 0;
+        const noPhrases = ["Are you sure amor?", "PLEASE MAMAS :(", "You no love me >:("];
+
+        function handleNoClick() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            if (noCount < 3) {
+                noBtn.innerHTML = noPhrases[noCount];
+                let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+                yesBtn.style.fontSize = (currentSize + 15) + "px";
+                yesBtn.style.padding = "20px 40px";
+                noCount++;
+            }
+        }
+
+        function handleNoHover() {
+            if (noCount >= 3) {
+                const btn = document.getElementById('noBtn');
+                const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+                btn.style.position = 'fixed';
+                btn.style.left = x + 'px';
+                btn.style.top = y + 'px';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('celebration').classList.remove('hidden');
+            document.body.style.backgroundColor = "#f8bbd0";
+            createHearts();
+        }
+
+        function createHearts() {
+            for(let i=0; i<40; i++) {
+                let heart = document.createElement('div');
+                heart.innerHTML = "❤️";
+                heart.classList.add('heart-bg');
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+                heart.style.opacity = Math.random();
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
